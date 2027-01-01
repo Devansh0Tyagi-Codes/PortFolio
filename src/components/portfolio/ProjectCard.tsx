@@ -54,7 +54,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         data-cursor="expand"
-        className="group relative flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-surface transition-colors duration-300 hover:border-accent/40"
+        className="group relative flex flex-col overflow-hidden rounded-[22px] border border-white/[0.08] bg-white/[0.022] shadow-glass backdrop-blur-md transition-colors duration-300 hover:border-accent/40 hover:bg-white/[0.036]"
       >
         {/* Subtle cursor-following orange spotlight wash */}
         <div
@@ -68,18 +68,18 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
         />
 
         {/* Slim dedicated chrome header so index & badge never collide with preview */}
-        <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#141416] px-3.5 py-2">
+        <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.015] px-4 py-2.5">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-semibold text-accent">
+            <span className="font-mono text-[10px] font-medium text-accent">
               {project.index}
             </span>
-            <span className="h-3 w-px bg-white/10" aria-hidden="true" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+            <span className="text-ink-muted">·</span>
+            <span className="font-serif text-[12px] italic text-ink-muted">
               {project.category}
             </span>
           </div>
           {project.badge ? (
-            <span className="rounded border border-accent/30 bg-accent/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold leading-none text-accent">
+            <span className="rounded-full border border-accent/30 bg-accent/12 px-2.5 py-0.5 font-mono text-[9.5px] font-medium leading-none text-accent">
               {project.badge}
             </span>
           ) : (
@@ -100,7 +100,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
         {/* Card body */}
         <div className="relative z-20 flex flex-1 flex-col p-5">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="text-lg font-bold tracking-tight text-white">
+            <h3 className="font-display text-[1.6rem] font-normal leading-tight tracking-[-0.01em] text-white">
               <button
                 type="button"
                 onClick={() => onSelect(project)}
@@ -109,7 +109,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
                 {project.title}
               </button>
             </h3>
-            <span className="font-mono text-xs text-ink-muted">{project.year}</span>
+            <span className="mt-1.5 font-mono text-[11px] text-ink-muted">{project.year}</span>
           </div>
 
           <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
@@ -121,13 +121,13 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
             {visibleStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium text-ink-secondary"
+                className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2.5 py-0.5 text-[11px] text-ink-secondary"
               >
                 {tech}
               </span>
             ))}
             {remaining > 0 && (
-              <span className="rounded border border-white/[0.08] bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+              <span className="rounded-full border border-white/[0.07] px-2 py-0.5 font-mono text-[10.5px] text-ink-muted">
                 +{remaining}
               </span>
             )}
@@ -135,7 +135,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
 
           {/* Footer links */}
           <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <a
                 href={project.repoUrl}
                 target="_blank"
@@ -143,7 +143,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-secondary transition-colors hover:text-white"
               >
                 <Github className="h-3.5 w-3.5" />
-                Code
+                Source
               </a>
               {project.liveUrl && (
                 <a
@@ -161,9 +161,9 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-white transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1 font-serif text-[13px] italic text-white transition-colors hover:text-accent"
             >
-              Details
+              Read notes
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>

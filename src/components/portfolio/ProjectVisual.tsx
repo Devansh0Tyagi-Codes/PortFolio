@@ -121,13 +121,13 @@ export function ProjectVisual({ visual }: ProjectVisualProps) {
 
           <div className="mt-3 flex h-24 items-end gap-2 rounded-lg border border-white/[0.07] bg-black/25 px-3 pb-2.5 pt-4">
             {[42, 68, 54, 86, 61, 74, 48].map((h, i) => (
-              <div key={i} className="flex flex-1 flex-col items-center gap-1">
+              <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                 <span
                   style={{ height: `${h}%` }}
                   className={`w-full rounded-t-sm transition-all duration-500 ${
                     i === 3
                       ? 'bg-gradient-to-t from-accent-deep to-accent-amber shadow-[0_0_12px_rgba(249,115,22,0.5)]'
-                      : 'bg-white/15 group-hover:bg-white/25'
+                      : 'bg-white/20 group-hover:bg-white/30'
                   }`}
                 />
               </div>

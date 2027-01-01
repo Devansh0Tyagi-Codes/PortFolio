@@ -39,12 +39,12 @@ export function CareerTimeline() {
     <div ref={containerRef} className="relative mt-16 lg:mt-20">
       <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="section-eyebrow">Journey</span>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Education &amp; <span className="text-accent-gradient">Milestones</span>
+          <span className="section-eyebrow">Path so far</span>
+          <h3 className="mt-2 font-display text-[2.1rem] font-normal leading-[1.06] tracking-[-0.015em] text-white sm:text-[2.6rem]">
+            College &amp; <span className="italic text-accent-gradient">milestones.</span>
           </h3>
         </div>
-        <p className="text-sm text-ink-muted">2025 — Present</p>
+        <p className="font-serif text-sm italic text-ink-muted">2025 to now</p>
       </div>
 
       <div className="relative pl-7 sm:pl-10">
@@ -61,11 +61,11 @@ export function CareerTimeline() {
           className="absolute bottom-2 left-[9px] top-2 w-[2px] rounded-full bg-gradient-to-b from-accent via-accent-bright to-accent-amber shadow-[0_0_12px_rgba(249,115,22,0.75)] sm:left-[13px]"
         />
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {JOURNEY.map((item) => (
             <div
               key={item.title}
-              className="group relative rounded-xl border border-white/[0.07] bg-surface/70 p-5 transition-all duration-300 hover:border-accent/35 hover:bg-surface sm:p-6"
+              className="group relative rounded-[20px] border border-white/[0.08] bg-white/[0.02] p-5 shadow-glass backdrop-blur-sm transition-all duration-300 hover:border-accent/35 hover:bg-white/[0.038] sm:p-6"
             >
               {/* Timeline node dot */}
               <span
@@ -75,8 +75,10 @@ export function CareerTimeline() {
 
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                 <div>
-                  <h4 className="text-base font-bold text-white sm:text-lg">{item.title}</h4>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary sm:text-sm">
+                  <h4 className="font-display text-[1.45rem] font-normal leading-snug text-white sm:text-[1.6rem]">
+                    {item.title}
+                  </h4>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary sm:text-[13px]">
                     <span className="inline-flex items-center gap-1.5">
                       <GraduationCap className="h-3.5 w-3.5 text-accent" />
                       {item.organization}
@@ -88,13 +90,13 @@ export function CareerTimeline() {
                   </div>
                 </div>
 
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent">
-                  {item.period === 'NOW' && <Sparkles className="h-3 w-3" />}
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-[11px] font-medium text-accent">
+                  {item.period === 'Right now' && <Sparkles className="h-3 w-3" />}
                   {item.period}
                 </span>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-3 text-sm leading-[1.65] text-ink-secondary">
                 {item.description}
               </p>
 
@@ -102,7 +104,7 @@ export function CareerTimeline() {
                 {item.highlights.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-ink-secondary"
+                    className="rounded-full border border-white/[0.07] bg-white/[0.025] px-2.5 py-0.5 font-mono text-[10.5px] text-ink-secondary"
                   >
                     {tag}
                   </span>

@@ -50,7 +50,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-            className="dark-scroll relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#161618] p-6 shadow-2xl sm:p-8"
+            className="dark-scroll relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[24px] border border-white/12 bg-[#141416]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div className="flex items-center gap-3">
@@ -58,7 +58,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   <FileText className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 id="resume-modal-title" className="text-xl font-bold text-white">
+                  <h3 id="resume-modal-title" className="font-display text-2xl font-normal text-white">
                     {PROFILE.name} — CV
                   </h3>
                   <p className="text-xs text-ink-secondary">

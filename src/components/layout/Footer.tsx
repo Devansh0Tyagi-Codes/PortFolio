@@ -17,14 +17,14 @@ export function Footer() {
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="text-lg font-extrabold tracking-tight text-white"
+            className="inline-flex items-center gap-2 font-serif text-lg italic text-white"
           >
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
             {PROFILE.brand}
-            <span className="text-accent">.</span>
           </a>
           <p className="mt-1 text-xs text-ink-muted">
-            Designed &amp; built by{' '}
-            <span className="font-medium text-accent">{PROFILE.name}</span> &copy; {year}
+            Put together by{' '}
+            <span className="font-serif italic text-accent">{PROFILE.name}</span> · {year}
           </p>
         </div>
 

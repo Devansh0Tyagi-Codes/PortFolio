@@ -79,19 +79,20 @@ export function TechStack() {
       <div className="container-page">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-md">
-            <span className="section-eyebrow">Toolbox</span>
-            <h2 className="section-heading mt-3">Tech Stack</h2>
+            <span className="section-eyebrow">Workbench</span>
+            <h2 className="section-heading mt-3">
+              Tools I <span className="italic text-accent-gradient">reach for.</span>
+            </h2>
             <p className="mt-2 text-sm text-ink-secondary">
-              Languages, frameworks, databases, and tooling I use across projects — responsive on
-              every screen size.
+              The languages, frameworks, and databases I actually use — on every screen size.
             </p>
           </div>
 
-          {/* Filter pills on a single clean row on desktop */}
+          {/* Pill filter tabs on a single clean row on desktop */}
           <div
             role="tablist"
             aria-label="Filter tech stack"
-            className="flex flex-wrap gap-1.5 lg:shrink-0 lg:flex-nowrap"
+            className="flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-white/[0.02] p-1 backdrop-blur-sm lg:shrink-0 lg:flex-nowrap"
           >
             {TECH_CATEGORIES.map((category) => {
               const selected = activeCategory === category;
@@ -103,7 +104,7 @@ export function TechStack() {
                   aria-selected={selected}
                   onClick={() => setActiveCategory(category)}
                   className={cn(
-                    'relative rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-[13px]',
+                    'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-[13px]',
                     selected ? 'text-white' : 'text-ink-secondary hover:text-white',
                   )}
                 >
@@ -111,7 +112,7 @@ export function TechStack() {
                     <motion.span
                       layoutId="stack-filter-pill"
                       transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                      className="absolute inset-0 rounded-lg bg-accent shadow-glow-sm"
+                      className="absolute inset-0 rounded-full bg-accent shadow-glow-sm"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -121,7 +122,7 @@ export function TechStack() {
           </div>
         </div>
 
-        {/* Clean responsive grid (never hidden below 1024px) */}
+        {/* Softer frosted glass tiles (never hidden below 1024px) */}
         <motion.div
           layout
           className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
@@ -136,16 +137,16 @@ export function TechStack() {
               exit={{ opacity: 0, scale: 0.94 }}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-              className="group relative flex flex-col items-center justify-center rounded-xl border border-white/[0.07] bg-surface px-3 py-5 text-center transition-colors duration-300 hover:border-accent/40 hover:bg-surface-elevated"
+              className="group relative flex flex-col items-center justify-center rounded-[18px] border border-white/[0.07] bg-white/[0.02] px-3 py-5 text-center shadow-glass backdrop-blur-sm transition-colors duration-300 hover:border-accent/40 hover:bg-white/[0.04]"
             >
               <span
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-canvas/80 transition-all duration-300 group-hover:scale-110 group-hover:border-accent/40"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] transition-all duration-300 group-hover:scale-110 group-hover:border-accent/35"
                 style={{ color: tech.accent }}
               >
                 <TechGlyph iconKey={tech.iconKey} />
               </span>
-              <p className="mt-3 text-sm font-semibold text-white">{tech.name}</p>
-              <p className="mt-0.5 text-[11px] text-ink-muted">{tech.level}</p>
+              <p className="mt-3 text-[13.5px] font-medium text-white">{tech.name}</p>
+              <p className="mt-0.5 font-serif text-xs italic text-ink-muted">{tech.level}</p>
             </motion.div>
           ))}
         </motion.div>

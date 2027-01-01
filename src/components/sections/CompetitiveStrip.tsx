@@ -4,15 +4,15 @@ import { COMPETITIVE_PROFILES } from '@/data/projects';
 
 export function CompetitiveStrip() {
   return (
-    <div className="mt-16 rounded-2xl border border-white/[0.08] bg-surface/60 p-6 sm:p-8">
+    <div className="mt-16 rounded-[24px] border border-white/[0.08] bg-white/[0.02] p-6 shadow-glass backdrop-blur-md sm:p-8">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="section-eyebrow">Problem Solving</span>
-          <h3 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Competitive Programming
+          <span className="section-eyebrow">Practice logs</span>
+          <h3 className="mt-2 font-display text-[1.95rem] font-normal leading-tight text-white sm:text-[2.25rem]">
+            Where I practice <span className="italic text-accent-gradient">C++.</span>
           </h3>
         </div>
-        <p className="text-xs text-ink-muted sm:text-sm">C++ · Data Structures &amp; Algorithms</p>
+        <p className="font-serif text-sm italic text-ink-muted">Data structures &amp; timed contests</p>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -23,23 +23,23 @@ export function CompetitiveStrip() {
             target="_blank"
             rel="noreferrer"
             data-cursor="expand"
-            className="group flex items-start justify-between gap-4 rounded-xl border border-white/[0.08] bg-canvas/70 p-5 transition-all duration-300 hover:border-accent/45 hover:bg-surface-elevated"
+            className="group flex items-start justify-between gap-4 rounded-[18px] border border-white/[0.07] bg-white/[0.02] p-5 transition-all duration-300 hover:border-accent/40 hover:bg-white/[0.04]"
           >
             <div className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-accent transition-transform duration-300 group-hover:scale-105">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-accent transition-transform duration-300 group-hover:scale-105">
                 {cp.kind === 'leetcode' ? (
-                  <SiLeetcode className="h-5 w-5" />
+                  <SiLeetcode className="h-4.5 w-4.5" />
                 ) : (
-                  <SiCodechef className="h-5 w-5" />
+                  <SiCodechef className="h-4.5 w-4.5" />
                 )}
               </span>
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-bold text-white">{cp.platform}</p>
-                  <span className="font-mono text-xs text-accent">@{cp.handle}</span>
+                  <p className="font-display text-xl font-normal text-white">{cp.platform}</p>
+                  <span className="font-mono text-[11px] text-accent">@{cp.handle}</span>
                 </div>
-                <p className="mt-0.5 text-xs font-medium text-ink-muted">{cp.focus}</p>
+                <p className="mt-0.5 font-serif text-xs italic text-ink-muted">{cp.focus}</p>
                 <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{cp.note}</p>
               </div>
             </div>

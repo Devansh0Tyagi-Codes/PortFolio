@@ -24,20 +24,20 @@ export function Portfolio() {
       <div className="container-page">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-md">
-            <span className="section-eyebrow">Selected Work</span>
+            <span className="section-eyebrow">Archive</span>
             <h2 className="section-heading mt-3">
-              My <span className="text-accent-gradient">Portfolio</span>
+              Things I&apos;ve <span className="italic text-accent-gradient">shipped.</span>
             </h2>
             <p className="mt-2 text-sm text-ink-secondary">
-              Real projects shipped to GitHub, Vercel, and GitHub Pages — filter by focus area
-              or open any card for full highlights.
+              Eight builds living on GitHub, Vercel, and GitHub Pages. Filter by lane or open any
+              card for the short story behind it.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter projects"
-            className="flex flex-wrap gap-1.5 lg:shrink-0 lg:flex-nowrap"
+            className="flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-white/[0.02] p-1 backdrop-blur-sm lg:shrink-0 lg:flex-nowrap"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const selected = activeFilter === category;
@@ -49,7 +49,7 @@ export function Portfolio() {
                   aria-selected={selected}
                   onClick={() => setActiveFilter(category)}
                   className={cn(
-                    'relative rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-[13px]',
+                    'relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-[13px]',
                     selected ? 'text-white' : 'text-ink-secondary hover:text-white',
                   )}
                 >
@@ -57,7 +57,7 @@ export function Portfolio() {
                     <motion.span
                       layoutId="portfolio-filter-pill"
                       transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-                      className="absolute inset-0 rounded-lg bg-accent shadow-glow-sm"
+                      className="absolute inset-0 rounded-full bg-accent shadow-glow-sm"
                     />
                   )}
                   <span className="relative z-10">{category}</span>

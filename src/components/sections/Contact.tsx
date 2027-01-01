@@ -86,11 +86,11 @@ export function Contact({ onNotify }: ContactProps) {
           <div>
             <span className="section-eyebrow">Contact</span>
             <h2 className="section-heading mt-3">
-              Let&apos;s build something <span className="text-accent-gradient">clean</span>
+              Start a <span className="italic text-accent-gradient">conversation.</span>
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-              Have a project idea, internship opportunity, hackathon team-up, or just want to
-              talk code? Reach out anytime.
+            <p className="mt-4 max-w-md text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
+              Internships, weekend hackathons, feedback on a repo, or just saying hi — my inbox
+              is always open.
             </p>
 
             <div className="mt-8 space-y-5">
@@ -167,42 +167,42 @@ export function Contact({ onNotify }: ContactProps) {
             </div>
           </div>
 
-          {/* Right: Minimal dark contact form */}
+          {/* Right: Editorial frosted glass form with bottom-border underline inputs */}
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-2xl border border-white/[0.08] bg-surface p-6 sm:p-8"
+            className="rounded-[24px] border border-white/[0.08] bg-white/[0.022] p-7 shadow-glass backdrop-blur-md sm:p-9"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
-              <h3 className="text-lg font-bold text-white">Send a Message</h3>
-              <span className="font-mono text-[11px] text-ink-muted">Replies fast</span>
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <h3 className="font-display text-[1.8rem] font-normal text-white">Write a note</h3>
+              <span className="font-serif text-xs italic text-ink-muted">Usually replies same day</span>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block text-xs font-medium text-ink-secondary"
+                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
                 >
-                  Name *
+                  Your name *
                 </label>
                 <input
                   id="contact-name"
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your name"
-                  className="w-full rounded-lg border border-white/10 bg-canvas px-4 py-3 text-sm text-white placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  placeholder="Aarav, Priya, ..."
+                  className="editorial-input"
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs text-rose-400">{errors.name}</p>
+                  <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block text-xs font-medium text-ink-secondary"
+                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
                 >
                   Email *
                 </label>
@@ -211,56 +211,56 @@ export function Contact({ onNotify }: ContactProps) {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@example.com"
-                  className="w-full rounded-lg border border-white/10 bg-canvas px-4 py-3 text-sm text-white placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  placeholder="you@domain.com"
+                  className="editorial-input"
                 />
                 {errors.email && (
-                  <p className="mt-1 text-xs text-rose-400">{errors.email}</p>
+                  <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
                 )}
               </div>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-6">
               <label
                 htmlFor="contact-subject"
-                className="mb-1.5 block text-xs font-medium text-ink-secondary"
+                className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
               >
-                Subject
+                What is this about?
               </label>
               <input
                 id="contact-subject"
                 type="text"
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                placeholder="Internship / Collaboration / Project inquiry"
-                className="w-full rounded-lg border border-white/10 bg-canvas px-4 py-3 text-sm text-white placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                placeholder="Internship, hackathon team, feedback..."
+                className="editorial-input"
               />
             </div>
 
-            <div className="mt-4">
+            <div className="mt-6">
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block text-xs font-medium text-ink-secondary"
+                className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
               >
                 Message *
               </label>
               <textarea
                 id="contact-message"
-                rows={5}
+                rows={4}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Tell me a little about what you're building or how we can work together..."
-                className="w-full resize-none rounded-lg border border-white/10 bg-canvas px-4 py-3 text-sm text-white placeholder:text-ink-muted focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                placeholder="A couple of lines about what you have in mind..."
+                className="editorial-input resize-none"
               />
               {errors.message && (
-                <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
+                <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
               )}
             </div>
 
-            <Magnetic className="mt-6 w-full" strength={0.14}>
+            <Magnetic className="mt-8 w-full" strength={0.14}>
               <button type="submit" className="btn-primary w-full">
-                <Send className="h-4 w-4" />
-                Send Message
+                <Send className="h-3.5 w-3.5" />
+                Send message
               </button>
             </Magnetic>
           </form>

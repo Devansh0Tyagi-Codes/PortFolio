@@ -39,22 +39,22 @@ export function Navbar() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-white/[0.07] bg-canvas/85 backdrop-blur-md py-3.5'
+          ? 'border-b border-white/[0.07] bg-canvas/92 backdrop-blur-xl py-3.5'
           : 'bg-transparent py-5',
       )}
     >
       <div className="container-page flex items-center justify-between gap-4">
-        {/* Brand mark */}
+        {/* Brand mark — subtle editorial wordmark */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNav('home');
           }}
-          className="text-xl font-extrabold tracking-tight text-white transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 font-serif text-[1.12rem] font-normal italic tracking-tight text-white transition-opacity hover:opacity-85"
         >
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           {PROFILE.brand}
-          <span className="text-accent">.</span>
         </a>
 
         {/* Centered Desktop Navigation */}
@@ -75,9 +75,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-bright hover:shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-[13px] font-semibold tracking-[0.01em] text-white transition-all duration-300 hover:bg-accent-bright hover:shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
-              Hire Me
+              Say hello
+              <span className="h-1 w-1 rounded-full bg-white/85" aria-hidden="true" />
             </button>
           </Magnetic>
 
@@ -86,9 +87,9 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-surface text-white transition-colors hover:border-accent/60 hover:text-accent md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white backdrop-blur-sm transition-colors hover:border-accent/60 hover:text-accent md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -128,7 +129,7 @@ export function Navbar() {
                 onClick={() => handleNav('contact')}
                 className="btn-primary mt-3 w-full"
               >
-                Hire Me
+                Say hello
               </button>
             </nav>
           </motion.div>

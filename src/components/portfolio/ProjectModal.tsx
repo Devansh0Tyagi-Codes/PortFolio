@@ -55,7 +55,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="dark-scroll relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/12 bg-[#161618] shadow-2xl"
+            className="dark-scroll relative z-10 max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[24px] border border-white/12 bg-[#141416]/95 shadow-2xl backdrop-blur-xl"
           >
             {/* Dedicated modal top bar so close button never overlaps preview content */}
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#161618]/95 px-5 py-3.5 backdrop-blur-md">
@@ -96,19 +96,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <h3
                 id="project-modal-title"
-                className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl"
+                className="mt-2 font-display text-[2.25rem] font-normal leading-tight tracking-[-0.015em] text-white sm:text-[2.6rem]"
               >
                 {project.title}
               </h3>
-              <p className="mt-1 text-sm font-medium text-accent">{project.tagline}</p>
+              <p className="mt-1 font-serif text-[15px] italic text-accent">{project.tagline}</p>
 
-              <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+              <p className="mt-4 text-sm leading-[1.72] text-ink-secondary sm:text-[15px]">
                 {project.description}
               </p>
 
               <div className="mt-6">
-                <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-                  Key Highlights
+                <h4 className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink-muted">
+                  What went into it
                 </h4>
                 <ul className="mt-3 space-y-2.5">
                   {project.highlights.map((item) => (

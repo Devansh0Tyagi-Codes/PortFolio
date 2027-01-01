@@ -46,37 +46,37 @@ export function About() {
     <section id="about" className="relative border-t border-white/[0.06] py-20 sm:py-24 lg:py-28">
       <div className="container-page">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-14">
-          {/* Left: Scroll-illuminated statement + bio */}
+          {/* Left: Scroll-illuminated editorial serif statement + bio */}
           <div>
-            <span className="section-eyebrow">About Me</span>
+            <span className="section-eyebrow">Story</span>
             <h2
               ref={headlineRef}
-              className="mt-4 text-2xl font-bold leading-[1.28] tracking-tight text-white sm:text-3xl lg:text-[2.15rem]"
+              className="mt-4 font-display text-[2.25rem] font-normal leading-[1.12] tracking-[-0.015em] text-white sm:text-[2.75rem] lg:text-[3.15rem]"
             >
               {words.map((word, index) => (
-                <span key={`${word}-${index}`} className="reveal-word mr-[0.28em] inline-block">
+                <span key={`${word}-${index}`} className="reveal-word mr-[0.22em] inline-block">
                   {word}
                 </span>
               ))}
             </h2>
 
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+            <div className="mt-6 space-y-4 text-sm leading-[1.72] text-ink-secondary sm:text-[15.5px]">
               {PROFILE.aboutParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="mt-7">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-                Currently Focused On
+            <div className="mt-8 border-t border-white/[0.08] pt-6">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-ink-muted">
+                Lately I have been focused on
               </p>
-              <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <ul className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {PROFILE.currentlyFocusedOn.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm text-ink-secondary"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -84,46 +84,46 @@ export function About() {
             </div>
           </div>
 
-          {/* Right: Clean profile specs card */}
-          <aside className="rounded-xl border border-white/[0.08] bg-surface p-6 sm:p-7">
+          {/* Right: Open editorial hairline ledger (no chunky dark card box) */}
+          <aside className="rounded-[24px] border border-white/[0.08] bg-white/[0.02] p-6 shadow-glass backdrop-blur-md sm:p-8">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-                Snapshot
-              </span>
-              <span className="font-mono text-[11px] text-ink-muted">profile.yaml</span>
+              <span className="font-serif text-base italic text-accent">Field notes</span>
+              <span className="font-mono text-[10.5px] text-ink-muted">01 / bio</span>
             </div>
 
-            <dl className="mt-5 space-y-4 text-sm">
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Name
+            <dl className="divide-y divide-white/[0.07] text-sm">
+              <div className="py-3.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Who
                 </dt>
-                <dd className="font-semibold text-white">{PROFILE.name}</dd>
+                <dd className="mt-1 font-serif text-lg text-white">{PROFILE.name}</dd>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Education
+              <div className="py-3.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Studying
                 </dt>
-                <dd className="font-medium text-ink">{PROFILE.degree}</dd>
+                <dd className="mt-1 font-medium text-ink">{PROFILE.degree}</dd>
                 <dd className="text-xs text-ink-secondary">{PROFILE.college}</dd>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Year &amp; Batch
+              <div className="py-3.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Timeline
                 </dt>
-                <dd className="font-medium text-ink">{PROFILE.batch}</dd>
+                <dd className="mt-1 font-medium text-ink">{PROFILE.batch}</dd>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Location
+              <div className="py-3.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Based in
                 </dt>
-                <dd className="font-medium text-ink">{PROFILE.location}</dd>
+                <dd className="mt-1 font-medium text-ink">{PROFILE.location}</dd>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                  Status
+              <div className="py-3.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                  Right now
                 </dt>
-                <dd className="font-medium text-accent">{PROFILE.availability}</dd>
+                <dd className="mt-1 font-serif text-[15px] italic text-accent">
+                  {PROFILE.availability}
+                </dd>
               </div>
             </dl>
 
@@ -131,10 +131,10 @@ export function About() {
               href="https://github.com/Devansh0Tyagi-Codes"
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-white transition-all hover:border-accent/50 hover:text-accent"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-4 py-2.5 text-[13px] font-medium text-white transition-all hover:border-accent/55 hover:text-accent"
             >
-              Visit GitHub Profile
-              <ArrowUpRight className="h-4 w-4" />
+              Browse GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </aside>
         </div>
