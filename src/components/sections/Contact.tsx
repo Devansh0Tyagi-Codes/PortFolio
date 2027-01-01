@@ -34,7 +34,7 @@ export function Contact({ onNotify }: ContactProps) {
       />
 
       <div className="container-page relative z-10">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <span className="section-eyebrow">Contact</span>
           <h2 className="section-heading mt-3">
             LET&apos;S <span className="text-accent-gradient">CONNECT.</span>
@@ -44,7 +44,7 @@ export function Contact({ onNotify }: ContactProps) {
             directly on email or any link below.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[1.45fr_0.55fr]">
             {/* Email row with click-to-copy */}
             <div className="border-b border-white/[0.1] pb-5">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
