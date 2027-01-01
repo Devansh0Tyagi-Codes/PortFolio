@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useHasFinePointer, usePrefersReducedMotion } from '@/hooks/usePortfolioHooks';
 
@@ -64,14 +65,14 @@ export function CustomCursor() {
     };
   }, [enabled, mouseX, mouseY, visible]);
 
-  if (!enabled) return null;
+  if (!enabled || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <>
       {/* Outer soft trailing halo ring */}
       <motion.div
         aria-hidden="true"
-        className="custom-cursor-layer pointer-events-none fixed left-0 top-0 z-[90] rounded-full border border-accent/60 bg-accent/[0.06] mix-blend-screen"
+        className="custom-cursor-layer pointer-events-none fixed left-0 top-0 z-[9990] rounded-full border border-accent/60 bg-accent/[0.06] mix-blend-screen"
         style={{
           x: ringX,
           y: ringY,
@@ -90,7 +91,7 @@ export function CustomCursor() {
       {/* Crisp glowing orange core dot */}
       <motion.div
         aria-hidden="true"
-        className="custom-cursor-layer pointer-events-none fixed left-0 top-0 z-[95] h-2 w-2 rounded-full bg-accent shadow-[0_0_16px_rgba(249,115,22,0.95)]"
+        className="custom-cursor-layer pointer-events-none fixed left-0 top-0 z-[9995] h-2 w-2 rounded-full bg-accent shadow-[0_0_16px_rgba(249,115,22,0.95)]"
         style={{
           x: mouseX,
           y: mouseY,
@@ -103,6 +104,7 @@ export function CustomCursor() {
         }}
         transition={{ duration: 0.15 }}
       />
-    </>
+    </>,
+    document.body,
   );
 }
