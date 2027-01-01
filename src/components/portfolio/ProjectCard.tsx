@@ -74,7 +74,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
               {project.index}
             </span>
             <span className="text-ink-muted">·</span>
-            <span className="font-serif text-[12px] italic text-ink-muted">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
               {project.category}
             </span>
           </div>
@@ -100,7 +100,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
         {/* Card body */}
         <div className="relative z-20 flex flex-1 flex-col p-5">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display text-[1.6rem] font-normal leading-tight tracking-[-0.01em] text-white">
+            <h3 className="font-display text-[1.75rem] font-extrabold uppercase leading-[1.02] tracking-[0.01em] text-white">
               <button
                 type="button"
                 onClick={() => onSelect(project)}
@@ -161,7 +161,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="inline-flex items-center gap-1 font-serif text-[13px] italic text-white transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.06em] text-white transition-colors hover:text-accent"
             >
               Read notes
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

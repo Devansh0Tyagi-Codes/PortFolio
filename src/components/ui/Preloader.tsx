@@ -8,7 +8,7 @@ interface PreloaderProps {
 }
 
 const MARQUEE_TEXT =
-  'devansh—tyagi  ·  full-stack builder  ·  c++ & dsa  ·  quiet craft  ·  ';
+  'DEVANSH TYAGI  ·  FULL-STACK BUILDER  ·  C++ & DSA  ·  ';
 
 export function Preloader({ onComplete }: PreloaderProps) {
   const reduced = usePrefersReducedMotion();
@@ -65,9 +65,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
         >
           {/* Top bar with brand & minimal animated equalizer */}
           <div className="relative z-10 flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 font-serif text-lg italic text-white">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              devansh—tyagi
+            <span className="font-display text-2xl font-extrabold uppercase tracking-[0.02em] text-white">
+              DEVANSH<span className="text-accent">.</span>
             </span>
             <div className="flex h-5 items-end gap-1" aria-hidden="true">
               <span className="w-[3px] origin-bottom animate-eq-1 rounded-full bg-accent h-4" />
@@ -79,10 +78,10 @@ export function Preloader({ onComplete }: PreloaderProps) {
           {/* Center background marquee */}
           <div className="pointer-events-none select-none overflow-hidden py-6">
             <div className="flex w-max animate-marquee whitespace-nowrap">
-              <span className="font-display text-[clamp(3.2rem,8vw,6.8rem)] italic leading-none tracking-tight text-white/[0.06]">
+              <span className="font-display text-[clamp(3.6rem,9vw,7.4rem)] font-extrabold uppercase leading-none tracking-[0.01em] text-white/[0.06]">
                 {MARQUEE_TEXT}
               </span>
-              <span className="font-display text-[clamp(3.2rem,8vw,6.8rem)] italic leading-none tracking-tight text-white/[0.06]">
+              <span className="font-display text-[clamp(3.6rem,9vw,7.4rem)] font-extrabold uppercase leading-none tracking-[0.01em] text-white/[0.06]">
                 {MARQUEE_TEXT}
               </span>
             </div>

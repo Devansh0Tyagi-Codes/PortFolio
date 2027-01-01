@@ -45,22 +45,21 @@ export function Hero({ onOpenResume, ready }: HeroProps) {
             initial={reduced ? undefined : { opacity: 0, y: 14 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-serif text-base italic text-ink-secondary sm:text-lg"
+            className="font-display text-2xl font-extrabold uppercase tracking-[0.02em] text-white/95 sm:text-3xl"
           >
-            {PROFILE.greeting}{' '}
-            <span className="not-italic text-white/95">{PROFILE.name}</span>
+            {PROFILE.greeting} {PROFILE.name}.
           </motion.p>
 
-          {/* Animated editorial serif display headline */}
-          <div className="mt-3 min-h-[1.18em] overflow-hidden sm:mt-4">
+          {/* Animated bold condensed display headline */}
+          <div className="mt-2 min-h-[1.08em] overflow-hidden sm:mt-3">
             <AnimatePresence mode="wait">
               <motion.h1
                 key={currentRole}
                 initial={reduced ? undefined : { y: '88%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 exit={reduced ? undefined : { y: '-88%', opacity: 0 }}
-                transition={{ duration: 0.58, ease: EASE_OUT_EXPO }}
-                className="font-display text-accent-gradient pb-1 text-[clamp(3.05rem,6.8vw,5.4rem)] font-normal leading-[0.98] tracking-[-0.02em]"
+                transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+                className="font-display text-accent-gradient pb-1 text-[clamp(3.3rem,7.2vw,5.8rem)] font-extrabold uppercase leading-[0.94] tracking-[0.005em]"
               >
                 {currentRole}
               </motion.h1>
@@ -111,17 +110,16 @@ export function Hero({ onOpenResume, ready }: HeroProps) {
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="btn-primary min-w-[144px]"
+                className="btn-primary min-w-[152px]"
               >
-                Say hello
-                <span className="h-1 w-1 rounded-full bg-white/85" aria-hidden="true" />
+                Let&apos;s connect
               </button>
             </Magnetic>
             <Magnetic strength={0.2}>
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="btn-secondary min-w-[148px]"
+                className="btn-secondary min-w-[144px]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Read CV
@@ -138,7 +136,7 @@ export function Hero({ onOpenResume, ready }: HeroProps) {
           >
             {HERO_STATS.map((stat) => (
               <div key={stat.label} className="pr-4 first:pl-0 [&:not(:first-child)]:pl-5">
-                <p className="font-display text-3xl font-normal leading-none tracking-tight text-accent sm:text-[2.15rem]">
+                <p className="font-display text-4xl font-extrabold leading-none tracking-[0.01em] text-accent sm:text-[2.6rem]">
                   {stat.value}
                 </p>
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-secondary sm:text-xs">

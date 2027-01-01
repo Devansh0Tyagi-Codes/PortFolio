@@ -1,14 +1,14 @@
 import type { HeroStat, NavItem, SocialLink } from '@/types/portfolio';
 
 export const PROFILE = {
-  brand: 'devansh—tyagi',
+  brand: 'DEVANSH',
   name: 'Devansh Tyagi',
   shortName: 'Devansh',
-  greeting: 'Hello, I am',
+  greeting: 'HI, I’M',
   roles: [
-    'Code with quiet clarity.',
-    'Full-stack builder.',
-    'C++ problem solver.',
+    'FULL-STACK BUILDER.',
+    'REACT & NODE DEV.',
+    'C++ & DSA CODER.',
   ],
   heroNote:
     'Second-year CS student at ABES Engineering College. I spend most evenings shipping small web apps, figuring out databases, and working through DSA in C++.',

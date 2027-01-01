@@ -23,8 +23,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Instrument Serif"', '"Newsreader"', 'Georgia', 'serif'],
-        serif: ['"Newsreader"', 'Georgia', 'serif'],
+        display: ['"Barlow Condensed"', 'system-ui', 'sans-serif'],
+        serif: ['"Barlow Condensed"', 'system-ui', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

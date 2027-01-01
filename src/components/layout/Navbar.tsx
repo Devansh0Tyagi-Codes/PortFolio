@@ -44,17 +44,17 @@ export function Navbar() {
       )}
     >
       <div className="container-page flex items-center justify-between gap-4">
-        {/* Brand mark — subtle editorial wordmark */}
+        {/* Brand mark — bold condensed wordmark */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleNav('home');
           }}
-          className="inline-flex items-center gap-2 font-serif text-[1.12rem] font-normal italic tracking-tight text-white transition-opacity hover:opacity-85"
+          className="font-display text-[1.7rem] font-extrabold uppercase leading-none tracking-[0.02em] text-white transition-opacity hover:opacity-85"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           {PROFILE.brand}
+          <span className="text-accent">.</span>
         </a>
 
         {/* Centered Desktop Navigation */}
@@ -75,10 +75,9 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-[13px] font-semibold tracking-[0.01em] text-white transition-all duration-300 hover:bg-accent-bright hover:shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-[12px] font-bold uppercase tracking-[0.06em] text-white transition-all duration-300 hover:bg-accent-bright hover:shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
-              Say hello
-              <span className="h-1 w-1 rounded-full bg-white/85" aria-hidden="true" />
+              Let&apos;s connect
             </button>
           </Magnetic>
 

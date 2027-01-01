@@ -40,11 +40,11 @@ export function CareerTimeline() {
       <div className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="section-eyebrow">Path so far</span>
-          <h3 className="mt-2 font-display text-[2.1rem] font-normal leading-[1.06] tracking-[-0.015em] text-white sm:text-[2.6rem]">
-            College &amp; <span className="italic text-accent-gradient">milestones.</span>
+          <h3 className="mt-2 font-display text-[2.3rem] font-extrabold uppercase leading-[0.98] tracking-[0.005em] text-white sm:text-[2.9rem]">
+            COLLEGE &amp; <span className="text-accent-gradient">MILESTONES.</span>
           </h3>
         </div>
-        <p className="font-serif text-sm italic text-ink-muted">2025 to now</p>
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">2025 — NOW</p>
       </div>
 
       <div className="relative pl-7 sm:pl-10">
@@ -75,7 +75,7 @@ export function CareerTimeline() {
 
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                 <div>
-                  <h4 className="font-display text-[1.45rem] font-normal leading-snug text-white sm:text-[1.6rem]">
+                  <h4 className="font-display text-[1.55rem] font-extrabold uppercase leading-tight tracking-[0.01em] text-white sm:text-[1.75rem]">
                     {item.title}
                   </h4>
                   <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary sm:text-[13px]">

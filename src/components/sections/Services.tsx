@@ -28,11 +28,11 @@ export function Services() {
         <div className="mx-auto max-w-2xl text-center">
           <span className="section-eyebrow">Practice</span>
           <h2 className="section-heading mt-3">
-            What I <span className="italic text-accent-gradient">work on.</span>
+            WHAT I CAN DO <span className="text-accent-gradient">FOR YOU.</span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
             Four areas I keep coming back to — from putting a screen together to wiring the server
-            behind it. Tap any note to see the tools.
+            behind it. Tap any card to see the tools.
           </p>
         </div>
 
@@ -84,11 +84,11 @@ export function Services() {
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-[11px] text-accent">{service.index}</span>
                         <span className="text-ink-muted">·</span>
-                        <span className="font-serif text-[13px] italic text-ink-muted">
+                        <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-muted">
                           {service.subtitle}
                         </span>
                       </div>
-                      <h3 className="mt-1 font-display text-[1.65rem] font-normal leading-[1.12] tracking-[-0.01em] text-white sm:text-[1.85rem]">
+                      <h3 className="mt-1 font-display text-[1.75rem] font-extrabold uppercase leading-[1.04] tracking-[0.01em] text-white sm:text-[1.95rem]">
                         {service.title}
                       </h3>
                     </div>

@@ -8,11 +8,13 @@ export function CompetitiveStrip() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="section-eyebrow">Practice logs</span>
-          <h3 className="mt-2 font-display text-[1.95rem] font-normal leading-tight text-white sm:text-[2.25rem]">
-            Where I practice <span className="italic text-accent-gradient">C++.</span>
+          <h3 className="mt-2 font-display text-[2.1rem] font-extrabold uppercase leading-[0.98] tracking-[0.005em] text-white sm:text-[2.45rem]">
+            WHERE I PRACTICE <span className="text-accent-gradient">C++.</span>
           </h3>
         </div>
-        <p className="font-serif text-sm italic text-ink-muted">Data structures &amp; timed contests</p>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted">
+          DSA &amp; timed contests
+        </p>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -36,10 +38,12 @@ export function CompetitiveStrip() {
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-display text-xl font-normal text-white">{cp.platform}</p>
+                  <p className="font-display text-2xl font-extrabold uppercase tracking-[0.01em] text-white">
+                    {cp.platform}
+                  </p>
                   <span className="font-mono text-[11px] text-accent">@{cp.handle}</span>
                 </div>
-                <p className="mt-0.5 font-serif text-xs italic text-ink-muted">{cp.focus}</p>
+                <p className="mt-0.5 text-xs font-medium text-ink-muted">{cp.focus}</p>
                 <p className="mt-2 text-xs leading-relaxed text-ink-secondary">{cp.note}</p>
               </div>
             </div>

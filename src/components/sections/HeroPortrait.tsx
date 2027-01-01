@@ -92,7 +92,7 @@ export function HeroPortrait() {
         initial={reduced ? undefined : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.55, ease: EASE_OUT_EXPO }}
-        className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#161618]/80 px-4 py-1.5 font-serif text-[13px] italic text-ink shadow-glass backdrop-blur-md sm:bottom-5 sm:left-2 sm:translate-x-0"
+        className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-[#161618]/85 px-4 py-1.5 font-sans text-xs font-medium text-ink shadow-glass backdrop-blur-md sm:bottom-5 sm:left-2 sm:translate-x-0"
       >
         <span className="relative flex h-1.5 w-1.5">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />

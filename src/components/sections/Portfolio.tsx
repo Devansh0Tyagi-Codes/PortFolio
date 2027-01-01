@@ -26,7 +26,7 @@ export function Portfolio() {
           <div className="max-w-md">
             <span className="section-eyebrow">Archive</span>
             <h2 className="section-heading mt-3">
-              Things I&apos;ve <span className="italic text-accent-gradient">shipped.</span>
+              WINS I&apos;M <span className="text-accent-gradient">PROUD OF.</span>
             </h2>
             <p className="mt-2 text-sm text-ink-secondary">
               Eight builds living on GitHub, Vercel, and GitHub Pages. Filter by lane or open any

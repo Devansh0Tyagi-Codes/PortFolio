@@ -96,11 +96,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <h3
                 id="project-modal-title"
-                className="mt-2 font-display text-[2.25rem] font-normal leading-tight tracking-[-0.015em] text-white sm:text-[2.6rem]"
+                className="mt-2 font-display text-[2.4rem] font-extrabold uppercase leading-[0.98] tracking-[0.005em] text-white sm:text-[2.85rem]"
               >
                 {project.title}
               </h3>
-              <p className="mt-1 font-serif text-[15px] italic text-accent">{project.tagline}</p>
+              <p className="mt-1.5 text-sm font-medium text-accent">{project.tagline}</p>
 
               <p className="mt-4 text-sm leading-[1.72] text-ink-secondary sm:text-[15px]">
                 {project.description}

@@ -81,7 +81,7 @@ export function TechStack() {
           <div className="max-w-md">
             <span className="section-eyebrow">Workbench</span>
             <h2 className="section-heading mt-3">
-              Tools I <span className="italic text-accent-gradient">reach for.</span>
+              TOOLS I <span className="text-accent-gradient">REACH FOR.</span>
             </h2>
             <p className="mt-2 text-sm text-ink-secondary">
               The languages, frameworks, and databases I actually use — on every screen size.
@@ -145,8 +145,8 @@ export function TechStack() {
               >
                 <TechGlyph iconKey={tech.iconKey} />
               </span>
-              <p className="mt-3 text-[13.5px] font-medium text-white">{tech.name}</p>
-              <p className="mt-0.5 font-serif text-xs italic text-ink-muted">{tech.level}</p>
+              <p className="mt-3 text-[13.5px] font-semibold text-white">{tech.name}</p>
+              <p className="mt-0.5 text-[11px] text-ink-muted">{tech.level}</p>
             </motion.div>
           ))}
         </motion.div>

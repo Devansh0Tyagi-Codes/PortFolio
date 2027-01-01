@@ -1,29 +1,12 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from 'lucide-react';
-import { Magnetic } from '@/components/ui/Magnetic';
+import { useState } from 'react';
+import { ArrowUpRight, Check, Copy, Mail, MapPin } from 'lucide-react';
 import { PROFILE, SOCIAL_LINKS } from '@/data/profile';
 
 interface ContactProps {
   onNotify: (message: string) => void;
 }
 
-interface FormState {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-const INITIAL_FORM: FormState = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-};
-
 export function Contact({ onNotify }: ContactProps) {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [errors, setErrors] = useState<Partial<FormState>>({});
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -35,36 +18,6 @@ export function Contact({ onNotify }: ContactProps) {
     } catch {
       onNotify(`Copy manually: ${PROFILE.email}`);
     }
-  };
-
-  const validate = (): boolean => {
-    const next: Partial<FormState> = {};
-    if (!form.name.trim()) next.name = 'Please enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address.';
-    }
-    if (form.message.trim().length < 10) {
-      next.message = 'Please write at least 10 characters.';
-    }
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-
-    const subject = encodeURIComponent(
-      form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`,
-    );
-    const body = encodeURIComponent(
-      `Hi Devansh,\n\n${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`,
-    );
-
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    onNotify('Opening your email client with the message pre-filled.');
-    setForm(INITIAL_FORM);
-    setErrors({});
   };
 
   const directSocials = SOCIAL_LINKS.filter((s) => s.kind !== 'email');
@@ -81,189 +34,90 @@ export function Contact({ onNotify }: ContactProps) {
       />
 
       <div className="container-page relative z-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          {/* Left: Direct info & hairline-underlined socials */}
-          <div>
-            <span className="section-eyebrow">Contact</span>
-            <h2 className="section-heading mt-3">
-              Start a <span className="italic text-accent-gradient">conversation.</span>
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
-              Internships, weekend hackathons, feedback on a repo, or just saying hi — my inbox
-              is always open.
-            </p>
+        <div className="max-w-3xl">
+          <span className="section-eyebrow">Contact</span>
+          <h2 className="section-heading mt-3">
+            LET&apos;S <span className="text-accent-gradient">CONNECT.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-[1.7] text-ink-secondary sm:text-[15.5px]">
+            Internships, weekend hackathons, feedback on a repo, or just saying hi — reach out
+            directly on email or any link below.
+          </p>
 
-            <div className="mt-8 space-y-5">
-              {/* Email row with click-to-copy */}
-              <div className="border-b border-white/[0.08] pb-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-                  Email
-                </p>
-                <div className="mt-1.5 flex items-center justify-between gap-3">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex min-w-0 items-center gap-2 truncate text-sm font-medium text-white transition-colors hover:text-accent sm:text-base"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-accent" />
-                    <span className="truncate">{PROFILE.email}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/40 hover:text-accent"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Copy
-                      </>
-                    )}
-                  </button>
-                </div>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+            {/* Email row with click-to-copy */}
+            <div className="border-b border-white/[0.1] pb-5">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
+                Email
+              </p>
+              <div className="mt-2 flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex min-w-0 items-center gap-2 truncate text-sm font-medium text-white transition-colors hover:text-accent sm:text-base"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-accent" />
+                  <span className="truncate">{PROFILE.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/45 hover:text-accent"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
               </div>
+            </div>
 
-              {/* Location row */}
-              <div className="border-b border-white/[0.08] pb-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-                  Location
-                </p>
-                <p className="mt-1.5 inline-flex items-center gap-2 text-sm font-medium text-white sm:text-base">
-                  <MapPin className="h-4 w-4 text-accent" />
-                  {PROFILE.location}
-                </p>
-              </div>
-
-              {/* Social links with full-width hairlines */}
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-                  Social
-                </p>
-                <div className="mt-2 divide-y divide-white/[0.08]">
-                  {directSocials.map((link) => (
-                    <a
-                      key={link.id}
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center justify-between py-3 text-sm font-medium text-ink transition-colors hover:text-accent sm:text-base"
-                    >
-                      <span>
-                        {link.label}{' '}
-                        <span className="ml-1.5 font-mono text-xs text-ink-muted group-hover:text-ink-secondary">
-                          {link.handle}
-                        </span>
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-ink-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-                    </a>
-                  ))}
-                </div>
-              </div>
+            {/* Location row */}
+            <div className="border-b border-white/[0.1] pb-5">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
+                Location
+              </p>
+              <p className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-white sm:text-base">
+                <MapPin className="h-4 w-4 text-accent" />
+                {PROFILE.location}
+              </p>
             </div>
           </div>
 
-          {/* Right: Editorial frosted glass form with bottom-border underline inputs */}
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="rounded-[24px] border border-white/[0.08] bg-white/[0.022] p-7 shadow-glass backdrop-blur-md sm:p-9"
-          >
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-              <h3 className="font-display text-[1.8rem] font-normal text-white">Write a note</h3>
-              <span className="font-serif text-xs italic text-ink-muted">Usually replies same day</span>
-            </div>
-
-            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
+          {/* Direct social links with full-width hairlines */}
+          <div className="mt-10">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-muted">
+              Social
+            </p>
+            <div className="mt-2 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+              {directSocials.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between border-b border-white/[0.09] py-4 text-sm font-medium text-ink transition-colors hover:border-accent/45 hover:text-accent sm:text-base"
                 >
-                  Your name *
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Aarav, Priya, ..."
-                  className="editorial-input"
-                />
-                {errors.name && (
-                  <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
-                >
-                  Email *
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="you@domain.com"
-                  className="editorial-input"
-                />
-                {errors.email && (
-                  <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
-                )}
-              </div>
+                  <span>
+                    <span className="font-display text-xl font-extrabold uppercase tracking-[0.02em] text-white transition-colors group-hover:text-accent">
+                      {link.label}
+                    </span>
+                    <span className="ml-2.5 font-mono text-[11px] text-ink-muted group-hover:text-ink-secondary">
+                      {link.handle}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                </a>
+              ))}
             </div>
-
-            <div className="mt-6">
-              <label
-                htmlFor="contact-subject"
-                className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
-              >
-                What is this about?
-              </label>
-              <input
-                id="contact-subject"
-                type="text"
-                value={form.subject}
-                onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                placeholder="Internship, hackathon team, feedback..."
-                className="editorial-input"
-              />
-            </div>
-
-            <div className="mt-6">
-              <label
-                htmlFor="contact-message"
-                className="block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
-              >
-                Message *
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="A couple of lines about what you have in mind..."
-                className="editorial-input resize-none"
-              />
-              {errors.message && (
-                <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
-              )}
-            </div>
-
-            <Magnetic className="mt-8 w-full" strength={0.14}>
-              <button type="submit" className="btn-primary w-full">
-                <Send className="h-3.5 w-3.5" />
-                Send message
-              </button>
-            </Magnetic>
-          </form>
+          </div>
         </div>
       </div>
     </section>
