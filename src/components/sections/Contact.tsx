@@ -39,9 +39,8 @@ export function Contact({ onNotify }: ContactProps) {
           <h2 className="section-heading mt-3">
             LET&apos;S <span className="text-accent-gradient">CONNECT.</span>
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-[1.7] text-ink-secondary sm:text-[15.5px]">
-            Internships, weekend hackathons, feedback on a repo, or just saying hi — reach out
-            directly on email or any link below.
+          <p className="mt-3 max-w-md text-sm text-ink-secondary sm:text-[15px]">
+            Internships, hackathons, or a quick hello.
           </p>
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-[1.45fr_0.55fr]">

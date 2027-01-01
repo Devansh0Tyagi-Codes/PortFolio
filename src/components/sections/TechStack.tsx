@@ -84,7 +84,7 @@ export function TechStack() {
               TOOLS I <span className="text-accent-gradient">REACH FOR.</span>
             </h2>
             <p className="mt-2 text-sm text-ink-secondary">
-              The languages, frameworks, and databases I actually use — on every screen size.
+              Languages, frameworks &amp; tools I use.
             </p>
           </div>
 

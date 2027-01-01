@@ -30,9 +30,8 @@ export function Services() {
           <h2 className="section-heading mt-3">
             WHAT I CAN DO <span className="text-accent-gradient">FOR YOU.</span>
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-            Four areas I keep coming back to — from putting a screen together to wiring the server
-            behind it. Tap any card to see the tools.
+          <p className="mt-3 text-sm text-ink-secondary">
+            Tap any card to see tools.
           </p>
         </div>
 

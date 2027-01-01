@@ -11,7 +11,7 @@ export const PROFILE = {
     'C++ & DSA CODER.',
   ],
   heroNote:
-    'Second-year CS student at ABES Engineering College. I spend most evenings shipping small web apps, figuring out databases, and working through DSA in C++.',
+    '2nd-year CSE student @ ABES Engineering College. Building web apps, APIs & C++ DSA.',
   location: 'Ghaziabad, UP, India',
   college: 'ABES Engineering College, Ghaziabad',
   degree: 'B.Tech — Computer Science Engineering',
@@ -20,18 +20,11 @@ export const PROFILE = {
   availability: 'Available for internships & student builds',
   portraitSrc: '/images/devansh-portrait.jpg',
   resumePath: '/resume.html',
-  aboutHeadline:
-    'Most of what I know came from breaking a side project and figuring out how to fix it properly.',
+  aboutHeadline: 'LEARNING BY BUILDING.',
   aboutParagraphs: [
-    'I started with plain HTML, CSS, and JavaScript on a movie app called CineVault. When localStorage stopped being enough, I rebuilt the whole thing in TypeScript, React, and Supabase — tests and all.',
-    'Outside coursework at ABES Engineering College, I split my time between frontend interfaces, Express and MongoDB backends, and C++ DSA problems. I prefer honest code that reads simply over flashy tricks that fall apart later.',
+    '2nd-year B.Tech CSE student at ABES Engineering College, Ghaziabad. I focus on React, TypeScript, Node.js backends, and C++ DSA — learning best by shipping real projects.',
   ],
-  currentlyFocusedOn: [
-    'Working through arrays, recursion, and core DSA patterns in C++',
-    'Writing calmer React interfaces with strict TypeScript',
-    'Getting sharper at Node.js, Express routing, and database rules',
-    'Shipping finished projects instead of leaving half-built demos',
-  ],
+  currentlyFocusedOn: [],
 };
 
 export const NAV_ITEMS: NavItem[] = [

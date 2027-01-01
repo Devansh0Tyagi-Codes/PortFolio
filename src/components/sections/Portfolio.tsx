@@ -29,8 +29,7 @@ export function Portfolio() {
               WINS I&apos;M <span className="text-accent-gradient">PROUD OF.</span>
             </h2>
             <p className="mt-2 text-sm text-ink-secondary">
-              Eight builds living on GitHub, Vercel, and GitHub Pages. Filter by lane or open any
-              card for the short story behind it.
+              Live builds &amp; code. Click any card for notes.
             </p>
           </div>
 
