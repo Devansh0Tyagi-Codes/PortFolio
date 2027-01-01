@@ -23,13 +23,16 @@ export default {
         },
       },
       fontFamily: {
+        display: ['"Instrument Serif"', '"Newsreader"', 'Georgia', 'serif'],
+        serif: ['"Newsreader"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px -10px rgba(249, 115, 22, 0.35)',
-        'glow-sm': '0 0 22px -6px rgba(249, 115, 22, 0.4)',
-        card: '0 20px 50px -24px rgba(0, 0, 0, 0.7)',
+        glow: '0 0 40px -10px rgba(249, 115, 22, 0.32)',
+        'glow-sm': '0 0 22px -6px rgba(249, 115, 22, 0.38)',
+        card: '0 24px 60px -28px rgba(0, 0, 0, 0.72)',
+        glass: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px -26px rgba(0, 0, 0, 0.75)',
       },
       backgroundImage: {
         'accent-gradient':
