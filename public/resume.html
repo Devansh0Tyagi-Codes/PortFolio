@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devansh Tyagi — Curriculum Vitae</title>
+    <style>
+      :root {
+        --ink: #111827;
+        --muted: #4b5563;
+        --accent: #ea580c;
+        --line: #e5e7eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background: #f3f4f6;
+        line-height: 1.5;
+      }
+      .sheet {
+        max-width: 820px;
+        margin: 28px auto;
+        background: #ffffff;
+        padding: 40px 44px;
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+      }
+      .toolbar {
+        max-width: 820px;
+        margin: 18px auto 0;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .print-btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 9px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .role {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 2px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .meta a { color: var(--ink); text-decoration: none; }
+      h2 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 4px;
+        margin: 22px 0 10px;
+      }
+      .item { margin-bottom: 12px; }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .sub { font-size: 12.5px; color: var(--muted); }
+      ul { margin: 4px 0 0 18px; padding: 0; font-size: 13px; color: #374151; }
+      li { margin-bottom: 3px; }
+      @media print {
+        body { background: #fff; }
+        .toolbar { display: none; }
+        .sheet { margin: 0; border: none; box-shadow: none; padding: 24px 30px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <main class="sheet">
+      <header>
+        <h1>Devansh Tyagi</h1>
+        <div class="role">Full-Stack Developer &bull; C++ &amp; DSA Enthusiast</div>
+        <div class="meta">
+          <span>Ghaziabad, UP, India</span>
+          <a href="mailto:devansh.25b01011314@abes.ac.in">devansh.25b01011314@abes.ac.in</a>
+          <a href="https://github.com/Devansh0Tyagi-Codes">github.com/Devansh0Tyagi-Codes</a>
+          <a href="https://www.linkedin.com/in/devansh-tyagi-4a1012428/">linkedin.com/in/devansh-tyagi-4a1012428</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <div class="item">
+          <div class="row">
+            <span>ABES Engineering College, Ghaziabad</span>
+            <span>2025 &ndash; 2029</span>
+          </div>
+          <div class="sub">B.Tech in Computer Science Engineering (2nd Year, Section CSE-15)</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <div class="item">
+          <div class="sub"><strong>Languages:</strong> C++, TypeScript, JavaScript (ES2024), Python, SQL / PL/SQL, HTML5, CSS3</div>
+          <div class="sub"><strong>Frontend:</strong> React 18/19, Vite, Tailwind CSS, React Router, Zustand, TanStack Query, Framer Motion, GSAP</div>
+          <div class="sub"><strong>Backend &amp; Databases:</strong> Node.js, Express 5, MongoDB, Mongoose, Supabase (Auth &amp; RLS), SQLite, Oracle SQL</div>
+          <div class="sub"><strong>Tools &amp; AI:</strong> Git, GitHub, Postman, Vercel, Netlify, Vitest, Gemini AI (@google/genai), Power BI, Pandas</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <div class="item">
+          <div class="row">
+            <span>CineVault 2.0 &mdash; Cinema &amp; TV Discovery Platform</span>
+            <span>cinevault-2-0.vercel.app</span>
+          </div>
+          <div class="sub">React, TypeScript, Supabase, TanStack Query, Zustand, Tailwind CSS, Vitest</div>
+          <ul>
+            <li>Built live TMDB v3 discovery, dynamic trailers, streaming providers, and global Ctrl+K omni-search.</li>
+            <li>Implemented Supabase Auth + Row-Level Security watchlists, reviews, and 121 automated Vitest tests.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row">
+            <span>Personal Expense Tracker &amp; Budget Dashboard</span>
+            <span>GitHub Pages Live</span>
+          </div>
+          <div class="sub">JavaScript, Python, Pandas, SQLite, Oracle PL/SQL, Power BI</div>
+          <ul>
+            <li>Engineered a Star-Schema data cleaning pipeline with automated anomaly auditing and interactive KPI dashboard.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row">
+            <span>Evently &mdash; Event Discovery &amp; Booking Platform</span>
+            <span>evently-urcai.vercel.app</span>
+          </div>
+          <div class="sub">React, React Router, Tailwind CSS, Vite</div>
+          <ul>
+            <li>Shipped responsive event search, category filters, digital ticket booking flow, and favorites management.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row">
+            <span>Medi Mitra &amp; E-Commerce Management REST API</span>
+            <span>GitHub</span>
+          </div>
+          <div class="sub">React 19, TypeScript, Gemini AI &bull; Node.js, Express 5, MongoDB, Mongoose</div>
+          <ul>
+            <li>Built bilingual AI medicine verification assistant (hackathon) and modular MVC Express/MongoDB CRUD API.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Competitive Programming</h2>
+        <ul>
+          <li><strong>LeetCode:</strong> devansh_codex &mdash; DSA &amp; problem solving in C++.</li>
+          <li><strong>CodeChef:</strong> devansh_codex0 &mdash; Competitive programming contests.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
