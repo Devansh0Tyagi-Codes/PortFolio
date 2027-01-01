@@ -26,7 +26,7 @@ export function Portfolio() {
           <div className="max-w-md">
             <span className="section-eyebrow">Archive</span>
             <h2 className="section-heading mt-3">
-              WINS I&apos;M <span className="text-accent-gradient">PROUD OF.</span>
+              WORK I&apos;VE <span className="text-accent-gradient">DONE.</span>
             </h2>
             <p className="mt-2 text-sm text-ink-secondary">
               Live builds &amp; code. Click any card for notes.
