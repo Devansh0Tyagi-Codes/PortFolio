@@ -105,7 +105,7 @@ export function Contact({ onNotify }: ContactProps) {
                   className="group flex items-center justify-between border-b border-white/[0.09] py-4 text-sm font-medium text-ink transition-colors hover:border-accent/45 hover:text-accent sm:text-base"
                 >
                   <span>
-                    <span className="font-display text-xl font-extrabold uppercase tracking-[0.02em] text-white transition-colors group-hover:text-accent">
+                    <span className="font-sans text-base font-semibold tracking-tight text-white transition-colors group-hover:text-accent">
                       {link.label}
                     </span>
                     <span className="ml-2.5 font-mono text-[11px] text-ink-muted group-hover:text-ink-secondary">

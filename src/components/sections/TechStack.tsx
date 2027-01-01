@@ -92,7 +92,7 @@ export function TechStack() {
           <div
             role="tablist"
             aria-label="Filter tech stack"
-            className="flex flex-wrap gap-1 rounded-full border border-white/[0.08] bg-white/[0.02] p-1 backdrop-blur-sm lg:shrink-0 lg:flex-nowrap"
+            className="flex w-fit flex-wrap gap-1 rounded-full border border-white/[0.08] bg-white/[0.02] p-1 backdrop-blur-sm lg:shrink-0 lg:flex-nowrap"
           >
             {TECH_CATEGORIES.map((category) => {
               const selected = activeCategory === category;

@@ -38,7 +38,7 @@ export function CompetitiveStrip() {
 
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="font-display text-2xl font-extrabold uppercase tracking-[0.01em] text-white">
+                  <p className="font-sans text-base font-bold tracking-tight text-white">
                     {cp.platform}
                   </p>
                   <span className="font-mono text-[11px] text-accent">@{cp.handle}</span>

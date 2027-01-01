@@ -75,7 +75,7 @@ export function CareerTimeline() {
 
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                 <div>
-                  <h4 className="font-display text-[1.55rem] font-extrabold uppercase leading-tight tracking-[0.01em] text-white sm:text-[1.75rem]">
+                  <h4 className="font-sans text-base font-bold tracking-tight text-white sm:text-lg">
                     {item.title}
                   </h4>
                   <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary sm:text-[13px]">

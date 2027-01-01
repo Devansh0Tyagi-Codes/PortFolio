@@ -87,7 +87,7 @@ export function Services() {
                           {service.subtitle}
                         </span>
                       </div>
-                      <h3 className="mt-1 font-display text-[1.75rem] font-extrabold uppercase leading-[1.04] tracking-[0.01em] text-white sm:text-[1.95rem]">
+                      <h3 className="mt-1 font-sans text-lg font-bold tracking-tight text-white sm:text-xl">
                         {service.title}
                       </h3>
                     </div>

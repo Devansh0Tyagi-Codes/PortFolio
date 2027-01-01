@@ -100,7 +100,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(
         {/* Card body */}
         <div className="relative z-20 flex flex-1 flex-col p-5">
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display text-[1.75rem] font-extrabold uppercase leading-[1.02] tracking-[0.01em] text-white">
+            <h3 className="font-sans text-lg font-bold tracking-tight text-white">
               <button
                 type="button"
                 onClick={() => onSelect(project)}

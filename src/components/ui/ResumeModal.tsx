@@ -58,7 +58,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   <FileText className="h-5 w-5" />
                 </span>
                 <div>
-                  <h3 id="resume-modal-title" className="font-display text-3xl font-extrabold uppercase tracking-[0.01em] text-white">
+                  <h3 id="resume-modal-title" className="font-sans text-xl font-bold tracking-tight text-white">
                     {PROFILE.name} — CV
                   </h3>
                   <p className="text-xs text-ink-secondary">

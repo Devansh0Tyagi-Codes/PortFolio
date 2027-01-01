@@ -45,9 +45,9 @@ export function Hero({ onOpenResume, ready }: HeroProps) {
             initial={reduced ? undefined : { opacity: 0, y: 14 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-display text-2xl font-extrabold uppercase tracking-[0.02em] text-white/95 sm:text-3xl"
+            className="font-sans text-lg font-medium text-ink-secondary sm:text-xl"
           >
-            {PROFILE.greeting} {PROFILE.name}.
+            Hi, I&apos;m <span className="font-semibold text-white">{PROFILE.name}</span>
           </motion.p>
 
           {/* Animated bold condensed display headline */}
@@ -136,7 +136,7 @@ export function Hero({ onOpenResume, ready }: HeroProps) {
           >
             {HERO_STATS.map((stat) => (
               <div key={stat.label} className="pr-4 first:pl-0 [&:not(:first-child)]:pl-5">
-                <p className="font-display text-4xl font-extrabold leading-none tracking-[0.01em] text-accent sm:text-[2.6rem]">
+                <p className="font-sans text-2xl font-extrabold leading-none tracking-tight text-accent sm:text-3xl">
                   {stat.value}
                 </p>
                 <p className="mt-1.5 text-[11.5px] leading-snug text-ink-secondary sm:text-xs">
