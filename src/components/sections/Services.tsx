@@ -20,7 +20,7 @@ function ServiceIcon({ kind }: { kind: ServiceItem['icon'] }) {
 }
 
 export function Services() {
-  const [openId, setOpenId] = useState<string>(SERVICES[0].id);
+  const [openId, setOpenId] = useState<string>('');
 
   return (
     <section id="services" className="relative py-20 sm:py-24 lg:py-28">
@@ -35,7 +35,7 @@ export function Services() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 items-start gap-5 md:grid-cols-2">
           {SERVICES.map((service, idx) => {
             const isOpen = openId === service.id;
 
