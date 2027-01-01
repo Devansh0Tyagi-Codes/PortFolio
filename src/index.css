@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #121212;
+  --bg-surface: #18181a;
+  --bg-elevated: #1e1e21;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(249, 115, 22, 0.45);
+  --accent-primary: #f97316;
+  --accent-deep: #ea580c;
+  --accent-amber: #f59e0b;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.28);
+    color: #ffffff;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f0f10;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2f2f34;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f97316;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .text-accent-gradient {
+    background: linear-gradient(95deg, #ea580c 0%, #f97316 50%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-bright hover:shadow-glow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-transparent px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:border-accent/60 hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-accent;
+  }
+
+  .section-heading {
+    @apply text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12];
+  }
+}
+
+/* Subtle editorial film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Hide default cursor only when custom pointer cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role='button'] {
+    cursor: none !important;
+  }
+}
+
+/* Signature corner bracket service card accents */
+.corner-card {
+  position: relative;
+}
+
+.corner-bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(249, 115, 22, 0.55);
+  pointer-events: none;
+  transition: width 260ms ease, height 260ms ease, border-color 260ms ease;
+}
+
+.corner-card:hover .corner-bracket,
+.corner-card[data-open='true'] .corner-bracket {
+  width: 22px;
+  height: 22px;
+  border-color: #f97316;
+}
+
+.portrait-monochrome {
+  filter: grayscale(100%) contrast(1.1) brightness(0.92);
+  transition: filter 500ms ease, transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-frame:hover .portrait-monochrome {
+  filter: grayscale(25%) contrast(1.06) brightness(0.98);
+  transform: scale(1.03);
+}
+
+/* Dark modal scrollbar */
+.dark-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2f2f34 #161618;
+}
+
+.dark-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dark-scroll::-webkit-scrollbar-track {
+  background: #161618;
+  border-radius: 999px;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #2f2f34;
+  border-radius: 999px;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+
+/* Hide custom cursor elements completely on touch / coarse-pointer devices */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-layer {
+    display: none !important;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-orbit-slow {
+    animation: none !important;
+  }
+}
